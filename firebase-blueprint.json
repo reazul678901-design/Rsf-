@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "CloudMemory": {
+      "title": "CloudMemory",
+      "description": "A user-owned long-term memory fact synced to Cloud Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "category": {
+          "type": "string",
+          "description": "Memory category such as Preference, Fact, Skill, or Context."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short descriptive memory title."
+        },
+        "content": {
+          "type": "string",
+          "description": "Detailed memory content."
+        },
+        "source": {
+          "type": "string",
+          "description": "Origin of the memory fact."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the memory is pinned for priority context."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "category",
+        "title",
+        "content",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudTask": {
+      "title": "CloudTask",
+      "description": "A user-owned planner task, reminder, or schedule item synced to Cloud Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Task or reminder title."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["Task", "Reminder", "Schedule"],
+          "description": "Item type."
+        },
+        "timeLabel": {
+          "type": "string",
+          "description": "Display time or due label."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task is completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "kind",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": {
+        "$ref": "#/entities/CloudMemory"
+      },
+      "description": "Per-user long-term AI memories stored under the authenticated owner's UID."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/CloudTask"
+      },
+      "description": "Per-user planner tasks and reminders stored under the authenticated owner's UID."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ARFIN AI",
+  "description": "Your Personal Intelligent AI Assistant with real-time voice, multimodal vision, agentic workflows, long-term memory, coding studio, image generation, and complete local-first settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
